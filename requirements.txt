@@ -1,0 +1,12 @@
+pytest
+python-dateutil
+cryptography
+environs
+marshmallow
+marshmallow-sqlalchemy
+passlib
+PyJWT
+PyMySQL
+SQLAlchemy
+Werkzeug
+bcrypt
