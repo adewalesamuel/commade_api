@@ -35,7 +35,10 @@ class BookingService(IBookingService):
 		is_slot_taken = self.repository.get_by_slot_id(
 			validated.slot_id or False
 		)
-		if (is_slot_taken): raise Conflict("créneau dàja pris")
+		if (is_slot_taken): 
+			raise Conflict(
+				"Ce créneau n'est pas disponible. Veuillez en choisir un autre"
+			)
 		return self.repository.save(validated)
 
 	def update(

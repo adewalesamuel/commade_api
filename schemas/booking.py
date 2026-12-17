@@ -31,8 +31,8 @@ class BookingSchema(SQLAlchemySchema):
 			validate.Length(max=225)
 		], 
 		error_messages={
-			"required": "full_name est requis.",
-			"null": "full_name ne doit pas être null.",
+			"required": "email est requis.",
+			"null": "email ne doit pas être null.",
 			"validator_failed": "echec de la validation.",
 		}
 	)
