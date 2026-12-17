@@ -85,7 +85,7 @@ class SlotRepository(ISlotRepository):
 		
 		model.date = parse_str_to_date(slot.date) or model.date
 		model.time = parse_str_to_time(slot.time) or model.time
-		model.is_available = slot.is_available or model.is_available
+		model.is_available = slot.is_available or True
 		
 		self.session.add(model)
 		self.session.commit()
