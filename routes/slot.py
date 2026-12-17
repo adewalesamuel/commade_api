@@ -132,7 +132,7 @@ def store(
 
 
 
-@route.get(f'{ENDPOINT}' + "/{id}")
+@route.get(f'{ENDPOINT}/{{id}}')
 def show(
     id: int,
     slot_serializer: Annotated[
@@ -154,7 +154,7 @@ def show(
     return response
 
 
-@route.put(f'{ENDPOINT}' + "/{id}")
+@route.put(f'{ENDPOINT}/{{id}}')
 def update( 
     auth: Annotated[AuthEntity, Depends(user_required)],
     # has_permission: Annotated[bool, Depends(can('store-(slot}'))],

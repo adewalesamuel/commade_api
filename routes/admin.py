@@ -133,7 +133,7 @@ def store(
 
 
 
-@route.get(f'{ENDPOINT}' + "/{id}")
+@route.get(f'{ENDPOINT}/{{id}}')
 def show(
     auth: Annotated[AuthEntity, Depends(user_required)],
     # has_permission: Annotated[bool, Depends(can('store-(admin}'))],
@@ -157,7 +157,7 @@ def show(
     return response
 
 
-@route.put(f'{ENDPOINT}' + "/{id}")
+@route.put(f'{ENDPOINT}/{{id}}')
 def update( 
     auth: Annotated[AuthEntity, Depends(user_required)],
     # has_permission: Annotated[bool, Depends(can('store-(admin}'))],
@@ -190,7 +190,7 @@ def update(
 
     return response
 
-@route.delete(f'{ENDPOINT}/<int:id>')
+@route.delete(f'{ENDPOINT}/{{id}}')
 def delete(
     auth: Annotated[AuthEntity, Depends(user_required)],
     # has_permission: Annotated[bool, Depends(can('store-(admin}'))],
