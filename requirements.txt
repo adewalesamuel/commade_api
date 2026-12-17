@@ -10,3 +10,4 @@ PyMySQL
 SQLAlchemy
 Werkzeug
 bcrypt
+fastapi
