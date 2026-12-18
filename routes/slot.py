@@ -97,7 +97,7 @@ def index(
             'data': data
         }
         
-    return response 
+    return response
 
 
 @route.post(f'{ENDPOINT}')

@@ -37,7 +37,8 @@ class BookingService(IBookingService):
 		)
 		if (is_slot_taken): 
 			raise Conflict(
-				"Ce créneau n'est pas disponible. Veuillez en choisir un autre"
+				"Ce créneau n'est pas disponible. " +
+				"Veuillez en choisir un autre"
 			)
 		return self.repository.save(validated)
 

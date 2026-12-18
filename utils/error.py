@@ -40,5 +40,5 @@ def handle_error(request, e: Exception):
             'errors': description, 
             'trace': trace
         }, 
-        status_code=code # type: ignore
+        status_code=code or 0
     )
