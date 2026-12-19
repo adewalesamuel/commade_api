@@ -9,6 +9,7 @@ from ..db import get_session
 from ..constants import MAX_PAGE_SIZE
 from ..utils.auth import user_required#, can
 from ..core.auth.entity import AuthEntity
+from ..core.booking_slot.abstraction import IBookingSlotService
 from ..core.booking.abstraction import (
     IBookingValidator, 
     IBookingService,
@@ -20,6 +21,10 @@ from ..core.booking.validator import BookingValidator
 from ..core.booking.serializer import BookingSerializer
 from ..core.booking.repository import BookingRepository
 from ..core.booking.service import BookingService
+from ..core.slot.repository import SlotRepository
+from ..core.slot.factory import SlotFactory
+from ..core.booking.factory import BookingFactory
+from ..core.booking_slot.service import BookingSlotService
 
 ENDPOINT = '/bookings'
 route = APIRouter(
@@ -63,6 +68,28 @@ def get_booking_service(
             factory=booking_factory
         )
     )
+
+def get_booking_slot_service(
+    session: Annotated[
+            scoped_session[Session], 
+            Depends(get_session)
+        ],
+    booking_factory: Annotated[
+        IBookingFactory, 
+        Depends(get_booking_factory)
+    ]
+):
+    return BookingSlotService(
+        BookingRepository(
+            session=session,
+            factory=booking_factory
+        ),
+        SlotRepository(
+            session=session,
+            factory=SlotFactory()
+        )
+    )
+
 
 @route.get(f'{ENDPOINT}')
 def index(
@@ -116,16 +143,16 @@ def store(
         IBookingSerializer, 
         Depends(get_booking_serializer)
     ],
-    booking_service: Annotated[
-        IBookingService, 
-        Depends(get_booking_service)
+    booking_slot_service: Annotated[
+        IBookingSlotService, 
+        Depends(get_booking_slot_service)
     ],
     body: Annotated[Any, Body()] = {},
 ):
     validated = booking_validator.validate(
         data=body, partial=False
     )
-    booking = booking_service.save(validated)
+    booking = booking_slot_service.book_slot(validated)
     data = booking_serializer.serialize(booking)
     response = {
         'success': True,

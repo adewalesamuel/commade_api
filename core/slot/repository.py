@@ -120,6 +120,21 @@ class SlotRepository(ISlotRepository):
 
 		return slot
 
+	def mark_as_unavailable(self, id: int) -> bool:
+		model = (
+			self.session.query(Slot)
+			.filter(
+				Slot.id == id,
+				Slot.deleted_at.is_(None)
+			)
+			.first()
+		)
+		if model is None: return False
+		model.is_available = False
+		self.session.commit()
+
+		return True
+
 	def delete(self, id: int) -> SlotEntity:
 		model = (
 			self.session.query(Slot)

@@ -48,6 +48,9 @@ class ISlotRepository(ABC):
 	def update(self, id: int, slot: SlotEntity) -> SlotEntity: ...
 
 	@abstractmethod
+	def mark_as_unavailable(self, id: int) -> bool : ...
+
+	@abstractmethod
 	def delete(self, id: int) -> SlotEntity: ...
 
 
